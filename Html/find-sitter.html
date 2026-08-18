@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Find a Pet Sitter | PetStay</title>
+
+    <!-- Font awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+
+        theme: {
+          extend: {
+            colors: {
+              primary: "#E86F45",
+
+              "primary-dark": "#C9542E",
+
+              cream: "#FFF9F5",
+
+              darkbg: "#111315",
+
+              darkcard: "#1A1D20",
+            },
+
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body
+    class="bg-cream text-gray-900 transition-colors duration-300 dark:bg-darkbg dark:text-gray-100"
+  >
+    <!-- Navbar section -->
+    <nav
+      class="fixed left-0 top-0 z-50 w-full border-b border-gray-200/70 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-darkbg/90"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8"
+      >
+        <!-- Logo -->
+
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-xl font-extrabold"
+        >
+          <span class="text-2xl"> <i class="fa-solid fa-paw"></i> </span>
+
+          <span> Pet<span class="text-primary"> Stay </span> </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+
+        <div class="hidden items-center gap-6 lg:flex">
+          <a
+            href="index.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Home
+          </a>
+
+          <a
+            href="about.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            About
+          </a>
+
+          <a
+            href="services.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Services
+          </a>
+
+          <a href="find-sitter.html" class="text-sm font-semibold text-primary">
+            Find a Sitter
+          </a>
+
+          <a
+            href="become-sitter.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Become a Sitter
+          </a>
+
+          <a
+            href="pricing.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Pricing
+          </a>
+
+          <a
+            href="contact.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Contact
+          </a>
+
+          <!-- Theme Toggle -->
+
+          <button
+            id="themeToggle"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-lg transition hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-800"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+        </div>
+
+        <!-- Mobile Controls -->
+
+        <div class="flex items-center gap-2 lg:hidden">
+          <button
+            id="themeToggleMobile"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-lg dark:border-gray-700 dark:bg-gray-800"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+
+          <button
+            id="mobileMenuButton"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-xl dark:border-gray-700"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-gray-200 bg-white px-5 py-5 dark:border-gray-800 dark:bg-darkbg lg:hidden"
+      >
+        <div class="flex flex-col gap-4">
+          <a
+            href="index.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Home
+          </a>
+
+          <a
+            href="about.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            About
+          </a>
+
+          <a
+            href="services.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Services
+          </a>
+
+          <a href="find-sitter.html" class="font-semibold text-primary">
+            Find a Sitter
+          </a>
+
+          <a
+            href="become-sitter.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Become a Sitter
+          </a>
+
+          <a
+            href="pricing.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Pricing
+          </a>
+
+          <a
+            href="contact.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Contact
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section class="bg-orange-50 px-5 pb-16 pt-32 dark:bg-gray-900">
+      <div class="mx-auto max-w-5xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">
+          Find trusted care
+        </span>
+
+        <h1
+          class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          Find the right
+          <span class="text-primary"> pet sitter. </span>
+        </h1>
+
+        <p
+          class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-400"
+        >
+          Search local sitters by location, service, price, and experience.
+        </p>
+      </div>
+    </section>
+
+    <!-- search section -->
+    <section class="relative z-10 px-5">
+      <div class="mx-auto -mt-8 max-w-6xl">
+        <div
+          class="rounded-2xl border border-gray-200 bg-white p-5 shadow-xl dark:border-gray-800 dark:bg-darkcard md:p-7"
+        >
+          <form
+            id="sitterSearchForm"
+            class="grid gap-4 md:grid-cols-2 lg:grid-cols-4"
+          >
+            <!-- Location -->
+
+            <div>
+              <label for="location" class="mb-2 block text-sm font-bold">
+                Location
+              </label>
+
+              <div class="relative">
+                <span
+                  class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                >
+                  📍
+                </span>
+
+                <input
+                  id="location"
+                  type="text"
+                  placeholder="City or area"
+                  class="w-full rounded-xl border border-gray-200 bg-gray-50 px-10 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-gray-900"
+                />
+              </div>
+            </div>
+
+            <!-- Service -->
+
+            <div>
+              <label for="service" class="mb-2 block text-sm font-bold">
+                Service
+              </label>
+
+              <select
+                id="service"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 outline-none transition focus:border-primary dark:border-gray-700 dark:bg-gray-900"
+              >
+                <option value="all">All services</option>
+
+                <option value="house">House Sitting</option>
+
+                <option value="boarding">Pet Boarding</option>
+
+                <option value="walking">Dog Walking</option>
+
+                <option value="dropin">Drop-in Visits</option>
+              </select>
+            </div>
+
+            <!-- Pet -->
+
+            <div>
+              <label for="petType" class="mb-2 block text-sm font-bold">
+                Pet
+              </label>
+
+              <select
+                id="petType"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 outline-none transition focus:border-primary dark:border-gray-700 dark:bg-gray-900"
+              >
+                <option value="all">Any pet</option>
+
+                <option value="dog">Dog</option>
+
+                <option value="cat">Cat</option>
+
+                <option value="both">Dogs & Cats</option>
+              </select>
+            </div>
+
+            <!-- Search Button -->
+
+            <div class="flex items-end">
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-primary px-5 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-lg"
+              >
+                Search Sitters
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- All sitters result section -->
+    <section class="px-5 py-20">
+      <div class="mx-auto max-w-7xl">
+        <!-- Result Header -->
+
+        <div
+          class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
+          <div>
+            <p id="resultCount" class="text-sm text-gray-500">
+              Showing 6 trusted sitters
+            </p>
+
+            <h2 class="mt-1 text-2xl font-extrabold sm:text-3xl">
+              Recommended for you
+            </h2>
+          </div>
+
+          <!-- Sort -->
+
+          <select
+            id="sortSelect"
+            class="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold outline-none dark:border-gray-700 dark:bg-darkcard"
+          >
+            <option value="recommended">Recommended</option>
+
+            <option value="rating">Highest rated</option>
+
+            <option value="price-low">Price: Low to high</option>
+
+            <option value="price-high">Price: High to low</option>
+          </select>
+        </div>
+
+        <!-- Sitter Grid -->
+
+        <div id="sitterGrid" class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Sitter 1 -->
+
+          <article
+            class="sitter-card reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+            data-service="house,boarding"
+            data-pet="dog,both"
+            data-price="800"
+            data-rating="4.9"
+            data-location="Chennai"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=85"
+                alt="Ananya pet sitter"
+                class="h-64 w-full object-cover"
+              />
+
+              <span
+                class="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-green-600 shadow"
+              >
+                ● Available
+              </span>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold">Ananya R.</h3>
+
+                  <p class="mt-1 text-sm text-gray-500">Chennai, Tamil Nadu</p>
+                </div>
+
+                <span
+                  class="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-primary dark:bg-orange-950"
+                >
+                  ★ 4.9
+                </span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  House Sitting
+                </span>
+
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Boarding
+                </span>
+              </div>
+
+              <div
+                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-5 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-xs text-gray-500"> From </span>
+
+                  <strong class="block text-lg text-primary">
+                    ₹800/night
+                  </strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="view-profile rounded-lg border border-primary px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sitter 2 -->
+
+          <article
+            class="sitter-card reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+            data-service="boarding,dropin"
+            data-pet="cat,both"
+            data-price="650"
+            data-rating="5.0"
+            data-location="Chennai"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=85"
+                alt="Priya pet sitter"
+                class="h-64 w-full object-cover"
+              />
+
+              <span
+                class="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-green-600 shadow"
+              >
+                ● Available
+              </span>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold">Priya M.</h3>
+
+                  <p class="mt-1 text-sm text-gray-500">Adyar, Chennai</p>
+                </div>
+
+                <span
+                  class="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-primary dark:bg-orange-950"
+                >
+                  ★ 5.0
+                </span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Boarding
+                </span>
+
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Drop-in
+                </span>
+              </div>
+
+              <div
+                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-5 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-xs text-gray-500"> From </span>
+
+                  <strong class="block text-lg text-primary">
+                    ₹650/night
+                  </strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="view-profile rounded-lg border border-primary px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sitter 3 -->
+
+          <article
+            class="sitter-card reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+            data-service="walking,dropin"
+            data-pet="dog"
+            data-price="300"
+            data-rating="4.8"
+            data-location="Chennai"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85"
+                alt="Arjun pet sitter"
+                class="h-64 w-full object-cover"
+              />
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold">Arjun K.</h3>
+
+                  <p class="mt-1 text-sm text-gray-500">Velachery, Chennai</p>
+                </div>
+
+                <span
+                  class="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-primary dark:bg-orange-950"
+                >
+                  ★ 4.8
+                </span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Dog Walking
+                </span>
+
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Drop-in
+                </span>
+              </div>
+
+              <div
+                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-5 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-xs text-gray-500"> From </span>
+
+                  <strong class="block text-lg text-primary">
+                    ₹300/walk
+                  </strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="view-profile rounded-lg border border-primary px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sitter 4 -->
+
+          <article
+            class="sitter-card reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+            data-service="house,dropin"
+            data-pet="dog,cat,both"
+            data-price="700"
+            data-rating="4.9"
+            data-location="Chennai"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+                alt="Meera pet sitter"
+                class="h-64 w-full object-cover"
+              />
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold">Meera S.</h3>
+
+                  <p class="mt-1 text-sm text-gray-500">Anna Nagar, Chennai</p>
+                </div>
+
+                <span
+                  class="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-primary dark:bg-orange-950"
+                >
+                  ★ 4.9
+                </span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  House Sitting
+                </span>
+
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Drop-in
+                </span>
+              </div>
+
+              <div
+                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-5 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-xs text-gray-500"> From </span>
+
+                  <strong class="block text-lg text-primary">
+                    ₹700/night
+                  </strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="view-profile rounded-lg border border-primary px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sitter 5 -->
+
+          <article
+            class="sitter-card reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+            data-service="boarding"
+            data-pet="dog,both"
+            data-price="600"
+            data-rating="4.7"
+            data-location="Chennai"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85"
+                alt="Karthik pet sitter"
+                class="h-64 w-full object-cover"
+              />
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold">Karthik P.</h3>
+
+                  <p class="mt-1 text-sm text-gray-500">T. Nagar, Chennai</p>
+                </div>
+
+                <span
+                  class="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-primary dark:bg-orange-950"
+                >
+                  ★ 4.7
+                </span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Boarding
+                </span>
+              </div>
+
+              <div
+                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-5 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-xs text-gray-500"> From </span>
+
+                  <strong class="block text-lg text-primary">
+                    ₹600/night
+                  </strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="view-profile rounded-lg border border-primary px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sitter 6 -->
+
+          <article
+            class="sitter-card reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+            data-service="house,walking,dropin"
+            data-pet="cat,both"
+            data-price="450"
+            data-rating="4.9"
+            data-location="Chennai"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85"
+                alt="Divya pet sitter"
+                class="h-64 w-full object-cover"
+              />
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold">Divya N.</h3>
+
+                  <p class="mt-1 text-sm text-gray-500">Mylapore, Chennai</p>
+                </div>
+
+                <span
+                  class="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-primary dark:bg-orange-950"
+                >
+                  ★ 4.9
+                </span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  House Sitting
+                </span>
+
+                <span
+                  class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold dark:bg-gray-800"
+                >
+                  Drop-in
+                </span>
+              </div>
+
+              <div
+                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-5 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-xs text-gray-500"> From </span>
+
+                  <strong class="block text-lg text-primary">
+                    ₹450/visit
+                  </strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="view-profile rounded-lg border border-primary px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- No Results -->
+
+        <div id="noResults" class="hidden py-16 text-center">
+          <div class="text-5xl">🐾</div>
+
+          <h3 class="mt-5 text-2xl font-bold">No sitters found</h3>
+
+          <p class="mx-auto mt-2 max-w-md text-gray-500">
+            Try changing your location, pet type, or service to see more
+            sitters.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="bg-orange-50 px-5 py-24 dark:bg-gray-900">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-primary"
+          >
+            Simple process
+          </span>
+
+          <h2 class="mt-3 text-4xl font-extrabold sm:text-5xl">
+            Find care in 3 easy steps.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-8 md:grid-cols-3">
+          <!-- Step 1 -->
+
+          <div class="reveal text-center">
+            <div
+              class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-xl font-extrabold text-white"
+            >
+              1
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold">Search</h3>
+
+            <p
+              class="mx-auto mt-3 max-w-xs leading-7 text-gray-600 dark:text-gray-400"
+            >
+              Enter your location and choose the type of care your pet needs.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+
+          <div class="reveal text-center">
+            <div
+              class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-xl font-extrabold text-white"
+            >
+              2
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold">Compare</h3>
+
+            <p
+              class="mx-auto mt-3 max-w-xs leading-7 text-gray-600 dark:text-gray-400"
+            >
+              Compare sitter profiles, services, ratings, and prices.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+
+          <div class="reveal text-center">
+            <div
+              class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-xl font-extrabold text-white"
+            >
+              3
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold">Connect</h3>
+
+            <p
+              class="mx-auto mt-3 max-w-xs leading-7 text-gray-600 dark:text-gray-400"
+            >
+              Contact your preferred sitter and arrange the perfect care
+              experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- sitter box section -->
+    <section class="px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal rounded-3xl bg-primary p-8 text-white md:p-12">
+          <div
+            class="flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"
+          >
+            <div>
+              <h2 class="text-3xl font-extrabold sm:text-4xl">
+                Love pets? Become a sitter.
+              </h2>
+
+              <p class="mt-3 text-orange-100">
+                Turn your passion for pets into a flexible opportunity.
+              </p>
+            </div>
+
+            <a
+              href="become-sitter.html"
+              class="rounded-xl bg-white px-7 py-3.5 font-bold text-primary transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              Become a Sitter
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-gray-950 px-5 py-14 text-gray-400">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <a href="index.html" class="text-2xl font-extrabold text-white">
+              <i class="fa-solid fa-paw"></i> Pet<span class="text-primary">
+                Stay
+              </span>
+            </a>
+
+            <p class="mt-4 leading-7">
+              A trusted community connecting pet parents with loving carers.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Explore</h3>
+
+            <div class="mt-4 space-y-3">
+              <a href="about.html" class="block hover:text-primary"> About </a>
+
+              <a href="services.html" class="block hover:text-primary">
+                Services
+              </a>
+
+              <a href="find-sitter.html" class="block hover:text-primary">
+                Find a Sitter
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Join</h3>
+
+            <div class="mt-4 space-y-3">
+              <a href="become-sitter.html" class="block hover:text-primary">
+                Become a Sitter
+              </a>
+
+              <a href="pricing.html" class="block hover:text-primary">
+                Pricing
+              </a>
+
+              <a href="contact.html" class="block hover:text-primary">
+                Contact
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Stay connected</h3>
+
+            <p class="mt-4">Get pet-care tips and community updates.</p>
+
+            <div class="mt-4 flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="min-w-0 flex-1 rounded-l-lg bg-gray-800 px-4 py-3 text-white outline-none"
+              />
+
+              <button
+                type="button"
+                class="rounded-r-lg bg-primary px-4 font-bold text-white hover:bg-primary-dark"
+                data-demo-submit
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 border-t border-gray-800 pt-6 text-sm">
+          <div class="flex flex-col justify-between gap-2 md:flex-row">
+            <p>
+              © <span id="year"></span>
+              PetStay. All rights reserved.
+            </p>
+
+            <p>Made with care for pets and people.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/script.js"></script>
+
+    <!-- Find Sitter Page JavaScript -->
+
+    <!-- <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("sitterSearchForm");
+
+        const locationInput = document.getElementById("location");
+
+        const serviceSelect = document.getElementById("service");
+
+        const petSelect = document.getElementById("petType");
+
+        const sortSelect = document.getElementById("sortSelect");
+
+        const cards = Array.from(document.querySelectorAll(".sitter-card"));
+
+        const grid = document.getElementById("sitterGrid");
+
+        const noResults = document.getElementById("noResults");
+
+        const resultCount = document.getElementById("resultCount");
+
+        function filterSitters() {
+          const location = locationInput.value.trim().toLowerCase();
+
+          const service = serviceSelect.value;
+
+          const pet = petSelect.value;
+
+          let visibleCards = [];
+
+          cards.forEach((card) => {
+            const cardLocation = card.dataset.location.toLowerCase();
+
+            const cardServices = card.dataset.service.split(",");
+
+            const cardPets = card.dataset.pet.split(",");
+
+            const locationMatch = !location || cardLocation.includes(location);
+
+            const serviceMatch =
+              service === "all" || cardServices.includes(service);
+
+            const petMatch = pet === "all" || cardPets.includes(pet);
+
+            if (locationMatch && serviceMatch && petMatch) {
+              card.style.display = "";
+
+              visibleCards.push(card);
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          resultCount.textContent = `Showing ${visibleCards.length} trusted sitter${
+            visibleCards.length === 1 ? "" : "s"
+          }`;
+
+          if (visibleCards.length === 0) {
+            noResults.classList.remove("hidden");
+          } else {
+            noResults.classList.add("hidden");
+          }
+        }
+
+        function sortSitters() {
+          const sortValue = sortSelect.value;
+
+          const sortedCards = [...cards].sort((a, b) => {
+            const priceA = Number(a.dataset.price);
+
+            const priceB = Number(b.dataset.price);
+
+            const ratingA = Number(a.dataset.rating);
+
+            const ratingB = Number(b.dataset.rating);
+
+            if (sortValue === "rating") {
+              return ratingB - ratingA;
+            }
+
+            if (sortValue === "price-low") {
+              return priceA - priceB;
+            }
+
+            if (sortValue === "price-high") {
+              return priceB - priceA;
+            }
+
+            return 0;
+          });
+
+          sortedCards.forEach((card) => {
+            grid.appendChild(card);
+          });
+        }
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          filterSitters();
+        });
+
+        serviceSelect.addEventListener("change", filterSitters);
+
+        petSelect.addEventListener("change", filterSitters);
+
+        sortSelect.addEventListener("change", () => {
+          sortSitters();
+
+          filterSitters();
+        });
+
+        document.querySelectorAll(".view-profile").forEach((button) => {
+          button.addEventListener("click", () => {
+            alert(
+              "Profile details will be available when booking functionality is connected.",
+            );
+          });
+        });
+      });
+    </script> -->
+  </body>
+</html>

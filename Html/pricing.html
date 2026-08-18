@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Font awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <title>Pricing | PetStay</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+
+        theme: {
+          extend: {
+            colors: {
+              primary: "#E86F45",
+
+              "primary-dark": "#C9542E",
+
+              cream: "#FFF9F5",
+
+              darkbg: "#111315",
+
+              darkcard: "#1A1D20",
+            },
+
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body
+    class="bg-cream text-gray-900 transition-colors duration-300 dark:bg-darkbg dark:text-gray-100"
+  >
+    <!-- Navbar -->
+    <nav
+      class="fixed left-0 top-0 z-50 w-full border-b border-gray-200/70 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-darkbg/90"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8"
+      >
+        <!-- Logo -->
+
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-xl font-extrabold"
+        >
+          <span class="text-2xl"> <i class="fa-solid fa-paw"></i> </span>
+
+          <span> Pet<span class="text-primary"> Stay </span> </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+
+        <div class="hidden items-center gap-6 lg:flex">
+          <a
+            href="index.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Home
+          </a>
+
+          <a
+            href="about.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            About
+          </a>
+
+          <a
+            href="services.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Services
+          </a>
+
+          <a
+            href="find-sitter.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Find a Sitter
+          </a>
+
+          <a
+            href="become-sitter.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Become a Sitter
+          </a>
+
+          <a href="pricing.html" class="text-sm font-semibold text-primary">
+            Pricing
+          </a>
+
+          <a
+            href="contact.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Contact
+          </a>
+
+          <!-- Theme Toggle -->
+
+          <button
+            id="themeToggle"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-lg transition hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-800"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+        </div>
+
+        <!-- Mobile Controls -->
+
+        <div class="flex items-center gap-2 lg:hidden">
+          <button
+            id="themeToggleMobile"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-lg dark:border-gray-700 dark:bg-gray-800"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+
+          <button
+            id="mobileMenuButton"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-xl dark:border-gray-700"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-gray-200 bg-white px-5 py-5 dark:border-gray-800 dark:bg-darkbg lg:hidden"
+      >
+        <div class="flex flex-col gap-4">
+          <a
+            href="index.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Home
+          </a>
+
+          <a
+            href="about.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            About
+          </a>
+
+          <a
+            href="services.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Services
+          </a>
+
+          <a
+            href="find-sitter.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Find a Sitter
+          </a>
+
+          <a
+            href="become-sitter.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Become a Sitter
+          </a>
+
+          <a href="pricing.html" class="font-semibold text-primary">
+            Pricing
+          </a>
+
+          <a
+            href="contact.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Contact
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="bg-orange-50 px-5 pb-16 pt-32 dark:bg-gray-900">
+      <div class="mx-auto max-w-4xl text-center reveal">
+        <span
+          class="inline-flex items-center rounded-full bg-orange-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-primary dark:bg-orange-950"
+        >
+          Simple & transparent
+        </span>
+
+        <h1
+          class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          Pricing that works for everyone.
+        </h1>
+
+        <p
+          class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-400"
+        >
+          No confusing fees. No hidden surprises. Choose the option that works
+          best for your pet-care needs.
+        </p>
+
+        <!-- Toggle -->
+
+        <div
+          class="mt-8 inline-flex items-center rounded-full bg-white p-1 shadow-sm dark:bg-darkcard"
+        >
+          <button
+            id="petParentTab"
+            type="button"
+            class="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white"
+          >
+            Pet Parents
+          </button>
+
+          <button
+            id="sitterTab"
+            type="button"
+            class="rounded-full px-6 py-2.5 text-sm font-bold text-gray-600 dark:text-gray-300"
+          >
+            Pet Sitters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pet parent pricing -->
+    <section id="parentPricing" class="px-5 py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-7 md:grid-cols-3">
+          <!-- Basic -->
+
+          <div
+            class="reveal rounded-3xl border border-gray-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-bold">Essential</h2>
+
+              <span
+                class="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold dark:bg-gray-800"
+              >
+                Basic
+              </span>
+            </div>
+
+            <p class="mt-4 text-sm leading-6 text-gray-500">
+              Perfect for occasional pet-care needs.
+            </p>
+
+            <div class="mt-7">
+              <span class="text-4xl font-extrabold"> ₹0 </span>
+
+              <span class="text-sm text-gray-500"> /month </span>
+            </div>
+
+            <a
+              href="find-sitter.html"
+              class="mt-8 block rounded-xl border border-primary px-5 py-3 text-center font-bold text-primary transition hover:bg-primary hover:text-white"
+            >
+              Get Started
+            </a>
+
+            <div class="mt-8 space-y-4">
+              <p class="font-bold">Includes:</p>
+
+              <p><i class="fa-solid fa-check"></i> Browse available sitters</p>
+
+              <p><i class="fa-solid fa-check"></i> View sitter profiles</p>
+
+              <p><i class="fa-solid fa-check"></i> Send booking requests</p>
+
+              <p><i class="fa-solid fa-check"></i> Secure messaging</p>
+
+              <p><i class="fa-solid fa-check"></i> Booking history</p>
+            </div>
+          </div>
+
+          <!-- Popular -->
+
+          <div
+            class="reveal relative rounded-3xl border-2 border-primary bg-white p-8 shadow-xl dark:bg-darkcard"
+          >
+            <div
+              class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-white"
+            >
+              Most Popular
+            </div>
+
+            <h2 class="text-xl font-bold">PetStay Plus</h2>
+
+            <p class="mt-4 text-sm leading-6 text-gray-500">
+              For pet parents who use PetStay regularly.
+            </p>
+
+            <div class="mt-7">
+              <span class="text-4xl font-extrabold"> ₹499 </span>
+
+              <span class="text-sm text-gray-500"> /month </span>
+            </div>
+
+            <a
+              href="contact.html"
+              class="mt-8 block rounded-xl bg-primary px-5 py-3 text-center font-bold text-white transition hover:bg-primary-dark hover:shadow-lg"
+            >
+              Choose Plus
+            </a>
+
+            <div class="mt-8 space-y-4">
+              <p class="font-bold">Everything in Essential, plus:</p>
+
+              <p><i class="fa-solid fa-check"></i> Priority sitter matching</p>
+
+              <p><i class="fa-solid fa-check"></i> Reduced service fees</p>
+
+              <p><i class="fa-solid fa-check"></i> Priority support</p>
+
+              <p><i class="fa-solid fa-check"></i> Exclusive offers</p>
+
+              <p><i class="fa-solid fa-check"></i> Booking reminders</p>
+            </div>
+          </div>
+
+          <!-- Premium -->
+
+          <div
+            class="reveal rounded-3xl border border-gray-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+          >
+            <h2 class="text-xl font-bold">PetStay Care</h2>
+
+            <p class="mt-4 text-sm leading-6 text-gray-500">
+              Extra support for pets with special needs.
+            </p>
+
+            <div class="mt-7">
+              <span class="text-4xl font-extrabold"> ₹999 </span>
+
+              <span class="text-sm text-gray-500"> /month </span>
+            </div>
+
+            <a
+              href="contact.html"
+              class="mt-8 block rounded-xl border border-primary px-5 py-3 text-center font-bold text-primary transition hover:bg-primary hover:text-white"
+            >
+              Learn More
+            </a>
+
+            <div class="mt-8 space-y-4">
+              <p class="font-bold">Everything in Plus, plus:</p>
+
+              <p><i class="fa-solid fa-check"></i> Dedicated support</p>
+
+              <p><i class="fa-solid fa-check"></i> Special-care matching</p>
+
+              <p><i class="fa-solid fa-check"></i> Emergency assistance</p>
+
+              <p><i class="fa-solid fa-check"></i> Premium sitter network</p>
+
+              <p><i class="fa-solid fa-check"></i> Flexible cancellation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- sitter Pricing -->
+    <section
+      id="sitterPricing"
+      class="hidden bg-gray-50 px-5 py-20 dark:bg-gray-900"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-primary"
+          >
+            For sitters
+          </span>
+
+          <h2 class="mt-3 text-4xl font-extrabold">
+            Keep more of what you earn.
+          </h2>
+
+          <p class="mt-5 leading-7 text-gray-600 dark:text-gray-400">
+            Start for free and only pay when you successfully complete a
+            booking.
+          </p>
+        </div>
+
+        <div
+          class="mx-auto mt-12 max-w-3xl rounded-3xl border border-gray-200 bg-white p-8 shadow-xl dark:border-gray-800 dark:bg-darkcard sm:p-10"
+        >
+          <div
+            class="flex flex-col items-center justify-between gap-6 md:flex-row"
+          >
+            <div>
+              <span
+                class="text-sm font-bold uppercase tracking-widest text-primary"
+              >
+                Standard
+              </span>
+
+              <h3 class="mt-2 text-3xl font-extrabold">Free to join</h3>
+
+              <p class="mt-3 max-w-lg text-gray-500">
+                Create your sitter profile, choose your rates, and start
+                accepting bookings.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <div class="text-5xl font-extrabold">15%</div>
+
+              <p class="mt-1 text-sm text-gray-500">platform fee</p>
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-900">
+              <i class="fa-solid fa-check"></i> Free profile
+            </div>
+
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-900">
+              <i class="fa-solid fa-check"></i> Set your own rates
+            </div>
+
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-900">
+              <i class="fa-solid fa-check"></i> Manage availability
+            </div>
+
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-900">
+              <i class="fa-solid fa-check"></i> Secure payments
+            </div>
+
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-900">
+              <i class="fa-solid fa-check"></i> Community support
+            </div>
+
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-900">
+              <i class="fa-solid fa-check"></i> Verified reviews
+            </div>
+          </div>
+
+          <a
+            href="become-sitter.html"
+            class="mt-8 block rounded-xl bg-primary px-6 py-4 text-center font-bold text-white transition hover:bg-primary-dark hover:shadow-lg"
+          >
+            Become a Sitter
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Price comparison -->
+    <section class="px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-primary"
+          >
+            Compare
+          </span>
+
+          <h2 class="mt-3 text-4xl font-extrabold">Find the right plan</h2>
+        </div>
+
+        <div
+          class="mt-12 overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800"
+        >
+          <table class="w-full min-w-[700px] border-collapse text-left">
+            <thead class="bg-gray-50 dark:bg-gray-900">
+              <tr>
+                <th class="px-6 py-5 font-bold">Features</th>
+
+                <th class="px-6 py-5 font-bold">Essential</th>
+
+                <th class="px-6 py-5 font-bold text-primary">Plus</th>
+
+                <th class="px-6 py-5 font-bold">Care</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+              <tr>
+                <td class="px-6 py-5">Browse sitters</td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-6 py-5">Priority matching</td>
+
+                <td class="px-6 py-5">—</td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-6 py-5">Priority support</td>
+
+                <td class="px-6 py-5">—</td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-6 py-5">Dedicated support</td>
+
+                <td class="px-6 py-5">—</td>
+
+                <td class="px-6 py-5">—</td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-6 py-5">Special-care matching</td>
+
+                <td class="px-6 py-5">—</td>
+
+                <td class="px-6 py-5">—</td>
+
+                <td class="px-6 py-5 text-green-500">
+                  <i class="fa-solid fa-check"></i>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-orange-50 px-5 py-24 dark:bg-gray-900">
+      <div class="mx-auto max-w-4xl">
+        <div class="reveal text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-primary"
+          >
+            Pricing FAQ
+          </span>
+
+          <h2 class="mt-3 text-4xl font-extrabold">Questions about pricing?</h2>
+        </div>
+
+        <div class="mt-12 space-y-4">
+          <!-- FAQ 1 -->
+
+          <div
+            class="faq-item reveal rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-darkcard"
+          >
+            <button
+              type="button"
+              class="faq-button flex w-full items-center justify-between gap-4 p-5 text-left font-bold"
+            >
+              <span> Are there any hidden fees? </span>
+
+              <span class="faq-icon text-xl text-primary"> + </span>
+            </button>
+
+            <div
+              class="faq-answer hidden px-5 pb-5 text-sm leading-7 text-gray-600 dark:text-gray-400"
+            >
+              No. We believe pricing should be transparent. Any applicable
+              platform or service fees are shown before you confirm a booking.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+
+          <div
+            class="faq-item reveal rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-darkcard"
+          >
+            <button
+              type="button"
+              class="faq-button flex w-full items-center justify-between gap-4 p-5 text-left font-bold"
+            >
+              <span> Can I cancel my subscription? </span>
+
+              <span class="faq-icon text-xl text-primary"> + </span>
+            </button>
+
+            <div
+              class="faq-answer hidden px-5 pb-5 text-sm leading-7 text-gray-600 dark:text-gray-400"
+            >
+              Yes. Paid plans can be cancelled at any time. Your plan remains
+              active until the end of the current billing period.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+
+          <div
+            class="faq-item reveal rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-darkcard"
+          >
+            <button
+              type="button"
+              class="faq-button flex w-full items-center justify-between gap-4 p-5 text-left font-bold"
+            >
+              <span> Do sitters have to pay monthly? </span>
+
+              <span class="faq-icon text-xl text-primary"> + </span>
+            </button>
+
+            <div
+              class="faq-answer hidden px-5 pb-5 text-sm leading-7 text-gray-600 dark:text-gray-400"
+            >
+              No. Sitters can create their profiles for free. A platform fee is
+              charged only when a booking is successfully completed.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+
+          <div
+            class="faq-item reveal rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-darkcard"
+          >
+            <button
+              type="button"
+              class="faq-button flex w-full items-center justify-between gap-4 p-5 text-left font-bold"
+            >
+              <span> Can I upgrade my plan later? </span>
+
+              <span class="faq-icon text-xl text-primary"> + </span>
+            </button>
+
+            <div
+              class="faq-answer hidden px-5 pb-5 text-sm leading-7 text-gray-600 dark:text-gray-400"
+            >
+              Yes. You can upgrade whenever you need additional features or
+              support.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- sitter box section -->
+    <section class="px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div
+          class="reveal rounded-3xl bg-primary px-7 py-14 text-center text-white md:px-12"
+        >
+          <div class="text-5xl"><i class="fa-solid fa-paw"></i></div>
+
+          <h2 class="mt-5 text-3xl font-extrabold sm:text-4xl">
+            Great care doesn't have to cost a fortune.
+          </h2>
+
+          <p class="mx-auto mt-4 max-w-xl text-orange-100">
+            Find a trusted pet sitter today and give your pet the care they
+            deserve.
+          </p>
+
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a
+              href="find-sitter.html"
+              class="rounded-xl bg-white px-7 py-3.5 font-bold text-primary transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              Find a Sitter
+            </a>
+
+            <a
+              href="become-sitter.html"
+              class="rounded-xl border border-white/50 px-7 py-3.5 font-bold text-white transition hover:bg-white/10"
+            >
+              Become a Sitter
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-gray-950 px-5 py-14 text-gray-400">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <a href="index.html" class="text-2xl font-extrabold text-white">
+              <i class="fa-solid fa-paw"></i> Pet<span class="text-primary">
+                Stay
+              </span>
+            </a>
+
+            <p class="mt-4 leading-7">
+              A trusted community connecting pet parents with loving carers.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Explore</h3>
+
+            <div class="mt-4 space-y-3">
+              <a href="about.html" class="block hover:text-primary"> About </a>
+
+              <a href="services.html" class="block hover:text-primary">
+                Services
+              </a>
+
+              <a href="find-sitter.html" class="block hover:text-primary">
+                Find a Sitter
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Join</h3>
+
+            <div class="mt-4 space-y-3">
+              <a href="become-sitter.html" class="block hover:text-primary">
+                Become a Sitter
+              </a>
+
+              <a href="pricing.html" class="block hover:text-primary">
+                Pricing
+              </a>
+
+              <a href="contact.html" class="block hover:text-primary">
+                Contact
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Stay connected</h3>
+
+            <p class="mt-4">Get pet-care tips and community updates.</p>
+
+            <div class="mt-4 flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="min-w-0 flex-1 rounded-l-lg bg-gray-800 px-4 py-3 text-white outline-none"
+              />
+
+              <button
+                type="button"
+                class="rounded-r-lg bg-primary px-4 font-bold text-white hover:bg-primary-dark"
+                data-demo-submit
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 border-t border-gray-800 pt-6 text-sm">
+          <div class="flex flex-col justify-between gap-2 md:flex-row">
+            <p>
+              © <span id="year"></span>
+              PetStay. All rights reserved.
+            </p>
+
+            <p>Made with care for pets and people.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+
+    <script src="../js/script.js"></script>
+
+    <!-- Pricing Page JavaScript -->
+
+    <!-- <script>
+      document.addEventListener("DOMContentLoaded", () => {
+
+        const parentTab = document.getElementById("petParentTab");
+
+        const sitterTab = document.getElementById("sitterTab");
+
+        const parentPricing = document.getElementById("parentPricing");
+
+        const sitterPricing = document.getElementById("sitterPricing");
+
+        if (parentTab && sitterTab && parentPricing && sitterPricing) {
+          parentTab.addEventListener("click", () => {
+            parentPricing.classList.remove("hidden");
+
+            sitterPricing.classList.add("hidden");
+
+            parentTab.classList.add("bg-primary", "text-white");
+
+            parentTab.classList.remove("text-gray-600");
+
+            sitterTab.classList.remove("bg-primary", "text-white");
+
+            sitterTab.classList.add("text-gray-600");
+          });
+
+          sitterTab.addEventListener("click", () => {
+            parentPricing.classList.add("hidden");
+
+            sitterPricing.classList.remove("hidden");
+
+            sitterTab.classList.add("bg-primary", "text-white");
+
+            sitterTab.classList.remove("text-gray-600");
+
+            parentTab.classList.remove("bg-primary", "text-white");
+
+            parentTab.classList.add("text-gray-600");
+          });
+        }
+
+        const faqButtons = document.querySelectorAll(".faq-button");
+
+        faqButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const currentItem = button.closest(".faq-item");
+
+            const answer = currentItem.querySelector(".faq-answer");
+
+            const icon = currentItem.querySelector(".faq-icon");
+
+            document.querySelectorAll(".faq-item").forEach((item) => {
+              if (item !== currentItem) {
+                item.querySelector(".faq-answer").classList.add("hidden");
+
+                item.querySelector(".faq-icon").textContent = "+";
+              }
+            });
+
+            if (answer.classList.contains("hidden")) {
+              answer.classList.remove("hidden");
+
+              icon.textContent = "−";
+            } else {
+              answer.classList.add("hidden");
+
+              icon.textContent = "+";
+            }
+          });
+        });
+      });
+    </script> -->
+  </body>
+</html>

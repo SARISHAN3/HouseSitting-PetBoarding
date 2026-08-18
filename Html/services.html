@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Services | PetStay</title>
+
+    <!-- Font awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+
+        theme: {
+          extend: {
+            colors: {
+              primary: "#E86F45",
+
+              "primary-dark": "#C9542E",
+
+              cream: "#FFF9F5",
+
+              darkbg: "#111315",
+
+              darkcard: "#1A1D20",
+            },
+
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body
+    class="bg-cream text-gray-900 transition-colors duration-300 dark:bg-darkbg dark:text-gray-100"
+  >
+    <!-- Navbar section -->
+    <nav
+      class="fixed left-0 top-0 z-50 w-full border-b border-gray-200/70 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-darkbg/90"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8"
+      >
+        <!-- Logo -->
+
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-xl font-extrabold"
+        >
+          <span class="text-2xl"> <i class="fa-solid fa-paw"></i> </span>
+
+          <span> Pet<span class="text-primary"> Stay </span> </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+
+        <div class="hidden items-center gap-6 lg:flex">
+          <a
+            href="index.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Home
+          </a>
+
+          <a
+            href="about.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            About
+          </a>
+
+          <a href="services.html" class="text-sm font-semibold text-primary">
+            Services
+          </a>
+
+          <a
+            href="find-sitter.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Find a Sitter
+          </a>
+
+          <a
+            href="become-sitter.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Become a Sitter
+          </a>
+
+          <a
+            href="pricing.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Pricing
+          </a>
+
+          <a
+            href="contact.html"
+            class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Contact
+          </a>
+
+          <!-- Theme Toggle -->
+
+          <button
+            id="themeToggle"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-lg transition hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-800"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+        </div>
+
+        <!-- Mobile Controls -->
+
+        <div class="flex items-center gap-2 lg:hidden">
+          <button
+            id="themeToggleMobile"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-lg dark:border-gray-700 dark:bg-gray-800"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+
+          <button
+            id="mobileMenuButton"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-xl dark:border-gray-700"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-gray-200 bg-white px-5 py-5 dark:border-gray-800 dark:bg-darkbg lg:hidden"
+      >
+        <div class="flex flex-col gap-4">
+          <a
+            href="index.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Home
+          </a>
+
+          <a
+            href="about.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            About
+          </a>
+
+          <a href="services.html" class="font-semibold text-primary">
+            Services
+          </a>
+
+          <a
+            href="find-sitter.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Find a Sitter
+          </a>
+
+          <a
+            href="become-sitter.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Become a Sitter
+          </a>
+
+          <a
+            href="pricing.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Pricing
+          </a>
+
+          <a
+            href="contact.html"
+            class="font-semibold text-gray-600 hover:text-primary dark:text-gray-300"
+          >
+            Contact
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section
+      class="relative overflow-hidden bg-orange-50 px-5 pb-20 pt-32 dark:bg-gray-900"
+    >
+      <!-- Decorative Circle -->
+
+      <div
+        class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-orange-200/50 blur-3xl dark:bg-orange-900/20"
+      ></div>
+
+      <div class="relative mx-auto max-w-4xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">
+          Our services
+        </span>
+
+        <h1
+          class="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          Care that fits
+          <span class="text-primary"> your pet's life. </span>
+        </h1>
+
+        <p
+          class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-400"
+        >
+          From overnight house sitting to quick drop-in visits, find flexible
+          care that works for you and your pet.
+        </p>
+      </div>
+    </section>
+
+    <!-- our services -->
+    <section class="px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <!-- Section Heading -->
+
+        <div class="reveal mb-12">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-primary"
+          >
+            What we offer
+          </span>
+
+          <h2 class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Choose the care you need.
+          </h2>
+
+          <p class="mt-4 max-w-2xl text-gray-600 dark:text-gray-400">
+            Every pet is different. That's why PetStay gives you several ways to
+            arrange trusted care.
+          </p>
+        </div>
+
+        <!-- Service Cards -->
+
+        <div class="grid gap-7 md:grid-cols-2">
+          <!-- House Sitting -->
+
+          <article
+            class="reveal group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+          >
+            <div class="relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=1000&q=85"
+                alt="Pet relaxing at home"
+                class="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+
+              <span
+                class="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-primary shadow dark:bg-gray-900/95"
+              >
+                Most popular
+              </span>
+            </div>
+
+            <div class="p-7">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-2xl font-extrabold">House Sitting</h3>
+
+                <span class="text-2xl"> 🏡 </span>
+              </div>
+
+              <p class="mt-4 leading-7 text-gray-600 dark:text-gray-400">
+                Keep your pet in the comfort of their own home while a trusted
+                sitter stays with them.
+              </p>
+
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-600 dark:text-gray-400"
+              >
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Overnight care
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Feeding and fresh water
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Walks and playtime
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Regular updates
+                </li>
+              </ul>
+
+              <div
+                class="mt-7 flex items-center justify-between border-t border-gray-100 pt-6 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-sm text-gray-500"> Starting from </span>
+
+                  <strong class="ml-1 text-xl text-primary">
+                    ₹800/night
+                  </strong>
+                </div>
+
+                <a
+                  href="find-sitter.html"
+                  class="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark"
+                >
+                  Find a Sitter
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pet Boarding -->
+
+          <article
+            class="reveal group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=1000&q=85"
+                alt="Dog staying in a comfortable home"
+                class="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="p-7">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-2xl font-extrabold">Pet Boarding</h3>
+
+                <span class="text-2xl"> 🐶 </span>
+              </div>
+
+              <p class="mt-4 leading-7 text-gray-600 dark:text-gray-400">
+                Give your pet a comfortable home away from home with a caring
+                local sitter.
+              </p>
+
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-600 dark:text-gray-400"
+              >
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Comfortable home environment
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Feeding according to routine
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Exercise and play
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Daily photo updates
+                </li>
+              </ul>
+
+              <div
+                class="mt-7 flex items-center justify-between border-t border-gray-100 pt-6 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-sm text-gray-500"> Starting from </span>
+
+                  <strong class="ml-1 text-xl text-primary">
+                    ₹650/night
+                  </strong>
+                </div>
+
+                <a
+                  href="find-sitter.html"
+                  class="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark"
+                >
+                  Find a Sitter
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dog Walking -->
+
+          <article
+            class="reveal group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1000&q=85"
+                alt="Dog enjoying a walk"
+                class="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="p-7">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-2xl font-extrabold">Dog Walking</h3>
+
+                <span class="text-2xl"> 🦮 </span>
+              </div>
+
+              <p class="mt-4 leading-7 text-gray-600 dark:text-gray-400">
+                Keep your dog active and happy with reliable walks from a caring
+                local sitter.
+              </p>
+
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-600 dark:text-gray-400"
+              >
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  30 or 60 minute walks
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Flexible scheduling
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Exercise and outdoor time
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Walk summary updates
+                </li>
+              </ul>
+
+              <div
+                class="mt-7 flex items-center justify-between border-t border-gray-100 pt-6 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-sm text-gray-500"> Starting from </span>
+
+                  <strong class="ml-1 text-xl text-primary"> ₹300/walk </strong>
+                </div>
+
+                <a
+                  href="find-sitter.html"
+                  class="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark"
+                >
+                  Find a Sitter
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Drop In Visits -->
+
+          <article
+            class="reveal group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-gray-800 dark:bg-darkcard"
+          >
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=1000&q=85"
+                alt="Pet receiving care"
+                class="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="p-7">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-2xl font-extrabold">Drop-in Visits</h3>
+
+                <span class="text-2xl"> 💛 </span>
+              </div>
+
+              <p class="mt-4 leading-7 text-gray-600 dark:text-gray-400">
+                Perfect for pets that need feeding, medication, playtime, or a
+                little company during the day.
+              </p>
+
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-600 dark:text-gray-400"
+              >
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  30 or 60 minute visits
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Feeding and fresh water
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Playtime and companionship
+                </li>
+
+                <li class="flex gap-3">
+                  <span class="text-primary">✓</span>
+                  Photo updates
+                </li>
+              </ul>
+
+              <div
+                class="mt-7 flex items-center justify-between border-t border-gray-100 pt-6 dark:border-gray-800"
+              >
+                <div>
+                  <span class="text-sm text-gray-500"> Starting from </span>
+
+                  <strong class="ml-1 text-xl text-primary">
+                    ₹250/visit
+                  </strong>
+                </div>
+
+                <a
+                  href="find-sitter.html"
+                  class="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark"
+                >
+                  Find a Sitter
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Comparison -->
+    <section class="bg-orange-50 px-5 py-24 dark:bg-gray-900">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mb-12 text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-primary"
+          >
+            Which service is right?
+          </span>
+
+          <h2 class="mt-3 text-4xl font-extrabold sm:text-5xl">
+            Choose based on your pet's routine.
+          </h2>
+        </div>
+
+        <div
+          class="reveal overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-darkcard"
+        >
+          <table class="w-full min-w-[700px] text-left">
+            <thead>
+              <tr class="border-b border-gray-200 dark:border-gray-800">
+                <th class="px-6 py-5 font-bold">Service</th>
+
+                <th class="px-6 py-5 font-bold">Best for</th>
+
+                <th class="px-6 py-5 font-bold">Duration</th>
+
+                <th class="px-6 py-5 font-bold">From</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr class="border-b border-gray-100 dark:border-gray-800">
+                <td class="px-6 py-5 font-semibold">House Sitting</td>
+
+                <td class="px-6 py-5 text-gray-600 dark:text-gray-400">
+                  Pets that prefer their own home
+                </td>
+
+                <td class="px-6 py-5">Overnight</td>
+
+                <td class="px-6 py-5 font-bold text-primary">₹800/night</td>
+              </tr>
+
+              <tr class="border-b border-gray-100 dark:border-gray-800">
+                <td class="px-6 py-5 font-semibold">Pet Boarding</td>
+
+                <td class="px-6 py-5 text-gray-600 dark:text-gray-400">
+                  Pets comfortable in another home
+                </td>
+
+                <td class="px-6 py-5">Overnight</td>
+
+                <td class="px-6 py-5 font-bold text-primary">₹650/night</td>
+              </tr>
+
+              <tr class="border-b border-gray-100 dark:border-gray-800">
+                <td class="px-6 py-5 font-semibold">Dog Walking</td>
+
+                <td class="px-6 py-5 text-gray-600 dark:text-gray-400">
+                  Active dogs
+                </td>
+
+                <td class="px-6 py-5">30–60 min</td>
+
+                <td class="px-6 py-5 font-bold text-primary">₹300/walk</td>
+              </tr>
+
+              <tr>
+                <td class="px-6 py-5 font-semibold">Drop-in Visit</td>
+
+                <td class="px-6 py-5 text-gray-600 dark:text-gray-400">
+                  Cats, dogs & small pets
+                </td>
+
+                <td class="px-6 py-5">30–60 min</td>
+
+                <td class="px-6 py-5 font-bold text-primary">₹250/visit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety section -->
+    <section class="px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <!-- Image -->
+
+          <div class="reveal">
+            <div class="overflow-hidden rounded-3xl shadow-xl">
+              <img
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1000&q=85"
+                alt="Happy dog with owner"
+                class="h-[450px] w-full object-cover transition duration-700 hover:scale-105"
+              />
+            </div>
+          </div>
+
+          <!-- Content -->
+
+          <div class="reveal">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-primary"
+            >
+              Care you can trust
+            </span>
+
+            <h2 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Your pet's comfort comes first.
+            </h2>
+
+            <p class="mt-5 leading-8 text-gray-600 dark:text-gray-400">
+              PetStay is designed to make the process of finding pet care as
+              comfortable and transparent as possible.
+            </p>
+
+            <div class="mt-8 space-y-5">
+              <div class="flex gap-4">
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-primary dark:bg-orange-950"
+                >
+                  <i class="fa-solid fa-check"></i>
+                </span>
+
+                <div>
+                  <h3 class="font-bold">Verified Profiles</h3>
+
+                  <p
+                    class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400"
+                  >
+                    Review sitter profiles, services, availability, and
+                    community feedback.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-primary dark:bg-orange-950"
+                >
+                  💬
+                </span>
+
+                <div>
+                  <h3 class="font-bold">Clear Communication</h3>
+
+                  <p
+                    class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400"
+                  >
+                    Discuss your pet's routine, preferences, and care
+                    requirements before booking.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-primary dark:bg-orange-950"
+                >
+                  📷
+                </span>
+
+                <div>
+                  <h3 class="font-bold">Regular Updates</h3>
+
+                  <p
+                    class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400"
+                  >
+                    Stay connected through messages, photos, and care updates.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- sitter box section -->
+    <section class="px-5 pb-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal rounded-3xl bg-primary p-8 text-white md:p-12">
+          <div
+            class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"
+          >
+            <div>
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-orange-100"
+              >
+                Start today
+              </span>
+
+              <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">
+                Ready to find the right care?
+              </h2>
+
+              <p class="mt-3 text-orange-100">
+                Explore trusted sitters near you.
+              </p>
+            </div>
+
+            <a
+              href="find-sitter.html"
+              class="rounded-xl bg-white px-7 py-3.5 font-bold text-primary transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              Find a Pet Sitter
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-gray-950 px-5 py-14 text-gray-400">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <a href="index.html" class="text-2xl font-extrabold text-white">
+              <i class="fa-solid fa-paw"></i> Pet<span class="text-primary">
+                Stay
+              </span>
+            </a>
+
+            <p class="mt-4 leading-7">
+              A trusted community connecting pet parents with loving carers.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Explore</h3>
+
+            <div class="mt-4 space-y-3">
+              <a href="about.html" class="block hover:text-primary"> About </a>
+
+              <a href="services.html" class="block hover:text-primary">
+                Services
+              </a>
+
+              <a href="find-sitter.html" class="block hover:text-primary">
+                Find a Sitter
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Join</h3>
+
+            <div class="mt-4 space-y-3">
+              <a href="become-sitter.html" class="block hover:text-primary">
+                Become a Sitter
+              </a>
+
+              <a href="pricing.html" class="block hover:text-primary">
+                Pricing
+              </a>
+
+              <a href="contact.html" class="block hover:text-primary">
+                Contact
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Stay connected</h3>
+
+            <p class="mt-4">Get pet-care tips and community updates.</p>
+
+            <div class="mt-4 flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="min-w-0 flex-1 rounded-l-lg bg-gray-800 px-4 py-3 text-white outline-none"
+              />
+
+              <button
+                type="button"
+                class="rounded-r-lg bg-primary px-4 font-bold text-white hover:bg-primary-dark"
+                data-demo-submit
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 border-t border-gray-800 pt-6 text-sm">
+          <div class="flex flex-col justify-between gap-2 md:flex-row">
+            <p>
+              © <span id="year"></span>
+              PetStay. All rights reserved.
+            </p>
+
+            <p>Made with care for pets and people.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/script.js"></script>
+  </body>
+</html>
